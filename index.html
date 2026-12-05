@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Česky s láskou — 200 Cặp Động Từ ❤️</title>
+  <style>
+    :root {
+      --bg: #fff8f6;
+      --card: #ffffff;
+      --primary: #e11d48;
+      --primary-soft: #ffe4e6;
+      --imp-bg: #eff6ff;
+      --imp-text: #1d4ed8;
+      --perf-bg: #ecfdf5;
+      --perf-text: #047857;
+      --cmd-bg: #fef3c7;
+      --cmd-text: #b45309;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --ok: #059669;
+      --border: #f3e8e8;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    header { text-align: center; padding: 2px 0; }
+    header h1 { margin: 0; font-size: 1.35rem; color: var(--primary); }
+    header p { margin: 3px 0 0; font-size: 0.84rem; color: var(--muted); }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #fff;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .mode-tab.active { background: var(--primary); color: #fff; }
+
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.9rem;
+    }
+
+    .topics {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .topic-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .topic-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .tools-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 9px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tool-btn.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .progress-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+
+    .card-wrap { perspective: 1000px; height: 335px; cursor: pointer; }
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+    }
+    .card.flipped { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.08);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .back { transform: rotateY(180deg); background: #fffdfd; }
+
+    .badge {
+      font-size: 0.74rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .verb-pair { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .verb-box {
+      padding: 10px 12px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .verb-box.imp { background: var(--imp-bg); color: var(--imp-text); }
+    .verb-box.perf { background: var(--perf-bg); color: var(--perf-text); }
+    .verb-label { font-size: 0.72rem; font-weight: 600; opacity: 0.85; display: block; text-align: left; }
+    .verb-word { font-size: 1.32rem; font-weight: 700; display: block; text-align: left; }
+
+    .mini-speak {
+      border: none;
+      background: rgba(255,255,255,0.85);
+      border-radius: 999px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .vi-word { font-size: 1.28rem; font-weight: 700; color: var(--primary); }
+
+    .info-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+    }
+    .info-item {
+      background: #f9fafb;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-item.cmd { background: var(--cmd-bg); color: var(--cmd-text); }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-right: 5px;
+      display: inline-block;
+    }
+    .tag.imp { background: var(--imp-bg); color: var(--imp-text); }
+    .tag.perf { background: var(--perf-bg); color: var(--perf-text); }
+    .tag.cmd { background: #fde68a; color: #92400e; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button.nav {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 11px;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    button.learned { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+    .practice-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .practice-box.active { display: flex; }
+
+    .cz-keys { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cz-key {
+      border: 1px solid var(--border);
+      background: #fff8f6;
+      color: var(--text);
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    input.answer-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+    }
+    .check-btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .feedback {
+      font-size: 0.86rem;
+      line-height: 1.4;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+    .feedback.ok { display: block; background: #ecfdf5; color: #065f46; }
+    .feedback.no { display: block; background: #fef2f2; color: #991b1b; }
+
+    .love-note {
+      background: #fff;
+      border: 1px dashed #fda4af;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: #4b5563;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Česky s láskou ❤️</h1>
+      <p>200 cặp động từ • Chia ngôi já & Mệnh lệnh bất quy tắc</p>
+    </header>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tabFlashcard" onclick="switchMode('flashcard')">🃏 Flashcard</button>
+      <button class="mode-tab" id="tabPractice" onclick="switchMode('practice')">✍️ Luyện gõ thể HT</button>
+    </div>
+
+    <input type="text" class="search-box" id="searchInput" placeholder="🔍 Tìm nhanh động từ (tiếng Séc hoặc Việt)..." oninput="onSearch()" />
+
+    <div class="topics" id="topics"></div>
+
+    <div class="tools-row">
+      <button class="tool-btn" id="filterUnlearnedBtn" onclick="toggleUnlearned()">Chưa thuộc</button>
+      <button class="tool-btn" id="filterIrregBtn" onclick="toggleIrreg()">⚡ Bất quy tắc</button>
+      <button class="tool-btn" onclick="shuffleCards()">🔀 Trộn</button>
+      <button class="tool-btn" id="speedBtn" onclick="toggleSpeed()">🐢 0.8x</button>
+    </div>
+
+    <div class="progress-bar">
+      <span id="counter">Thẻ 1 / 200</span>
+      <span id="learnedCount">Đã thuộc: 0 / 200</span>
+    </div>
+
+    <!-- FLASHCARD -->
+    <div id="flashcardView">
+      <div class="card-wrap" onclick="flipCard()">
+        <div class="card" id="card">
+          <div class="face front">
+            <span class="badge" id="cardTopic">Chủ đề</span>
+            <div class="verb-pair">
+              <div class="verb-box imp">
+                <div>
+                  <span class="verb-label">Chưa hoàn thành (Nedokonavé)</span>
+                  <span class="verb-word" id="impWord">...</span>
+                </div>
+                <button class="mini-speak" onclick="event.stopPropagation(); speakField('imp')">🔊</button>
+              </div>
+              <div class="verb-box perf">
+                <div>
+                  <span class="verb-label">Hoàn thành (Dokonavé)</span>
+                  <span class="verb-word" id="perfWord">...</span>
+                </div>
+                <button class="mini-speak" onclick="event.stopPropagation(); speakField('perf')">🔊</button>
+              </div>
+            </div>
+            <div style="font-size: 0.78rem; color: #6b7280;">(Bấm vào thẻ để xem nghĩa, chia ngôi já & mệnh lệnh)</div>
+          </div>
+
+          <div class="face back">
+            <span class="badge">Nghĩa & Chia bất quy tắc</span>
+            <div class="vi-word" id="viWord">...</div>
+            <div class="info-list" id="infoList"></div>
+            <div style="font-size: 0.75rem; color: #6b7280;">CHT: hiện tại • HT: tương lai • Mệnh lệnh: ngôi ty!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="nav" onclick="prevCard()">← Trước</button>
+        <button class="nav" id="learnedBtn" onclick="toggleLearned()">✓ Đánh dấu thuộc</button>
+        <button class="nav" onclick="nextCard()">Tiếp →</button>
+      </div>
+    </div>
+
+    <!-- LUYỆN GÕ -->
+    <div class="practice-box" id="practiceView">
+      <span class="badge" id="practiceTopic">Chủ đề</span>
+      <div style="font-size: 1rem; color: #4b5563;" id="practiceMeaning">Nghĩa: ...</div>
+      <div style="font-size: 1.18rem; font-weight: 700; color: #1d4ed8;" id="practiceImp">Chưa hoàn thành: ...</div>
+      <div style="font-size: 0.86rem;">👉 Gõ dạng <strong>Hoàn thành (Dokonavé)</strong>:</div>
+
+      <div class="cz-keys" id="czKeys"></div>
+      <input type="text" class="answer-input" id="answerInput" placeholder="Gõ đáp án tại đây..." onkeydown="if(event.key==='Enter') checkAnswer()" />
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button class="check-btn" onclick="checkAnswer()">Kiểm tra</button>
+        <button class="nav" onclick="nextCard()">Câu tiếp →</button>
+      </div>
+
+      <div class="feedback" id="feedbackBox"></div>
+    </div>
+
+    <div class="love-note">
+      💌 <strong>Míluju tě!</strong> Học từng chút một thôi nhé, bật lọc <strong>⚡ Bất quy tắc</strong> để ôn mấy từ hay nhầm trước.
+    </div>
+  </div>
+
+  <script>
+    // Cấu trúc: [Chủ đề, CHT, HT, Nghĩa Việt, Ngôi já (CHT), Ngôi já (HT), Mệnh lệnh bất quy tắc/cần nhớ]
+    const RAW_DATA = [
+      // === 1. SINH HOẠT (30) ===
+      ["Sinh hoạt","dělat","udělat","Làm","","","dělej! / udělej!"],
+      ["Sinh hoạt","psát","napsat","Viết","píšu","napíšu","piš! / napiš!"],
+      ["Sinh hoạt","číst","přečíst","Đọc","čtu","přečtu","čti! / přečti!"],
+      ["Sinh hoạt","uklízet","uklidit","Dọn dẹp","","","ukliď!"],
+      ["Sinh hoạt","mýt","umýt","Rửa","myju","umyju","myj! / umyj!"],
+      ["Sinh hoạt","prát","vyprat","Giặt đồ","peru","vyperu","per! / vyper!"],
+      ["Sinh hoạt","vstávat","vstát","Thức dậy","","vstanu","vstaň!"],
+      ["Sinh hoạt","usínat","usnout","Ngủ thiếp đi","","usnu","usni!"],
+      ["Sinh hoạt","oblékat se","obléct se","Mặc quần áo","","obleču se","obleč se!"],
+      ["Sinh hoạt","svlékat se","svléct se","Cởi quần áo","","svleču se","svleč se!"],
+      ["Sinh hoạt","odpočívat","odpočinout si","Nghỉ ngơi","","odpočinu si","odpočiň si!"],
+      ["Sinh hoạt","budit se","probudit se","Tỉnh giấc","","","probuď se!"],
+      ["Sinh hoạt","spát","vyspat se","Ngủ / Ngủ đã giấc","spím","vyspím se","spi! / vyspi se!"],
+      ["Sinh hoạt","čistit","vyčistit","Làm sạch / Đánh răng","","","vyčisti!"],
+      ["Sinh hoạt","žehlit","vyžehlit","Là / Ủi đồ","","","vyžehli!"],
+      ["Sinh hoạt","vysávat","vysát","Hút bụi","","vysaju","vysaj!"],
+      ["Sinh hoạt","koupat se","vykoupat se","Tắm bồn","","vykoupu se","vykoupej se!"],
+      ["Sinh hoạt","sprchovat se","osprchovat se","Tắm vòi sen","sprchuju se","osprchuju se","osprchuj se!"],
+      ["Sinh hoạt","česat se","učesat se","Chải tóc","češu se","učešu se","učeš se!"],
+      ["Sinh hoạt","holit se","oholit se","Cạo râu / lông","","","ohol se!"],
+      ["Sinh hoạt","malovat se","namalovat se","Trang điểm","maluju se","namaluju se","namaluj se!"],
+      ["Sinh hoạt","obouvat se","obout se","Đi giày","","obuju se","obuj se!"],
+      ["Sinh hoạt","zouvat se","zout se","Cởi giày","","zuju se","zuj se!"],
+      ["Sinh hoạt","zapínat","zapnout","Bật (điện/máy)","","zapnu","zapni!"],
+      ["Sinh hoạt","vypínat","vypnout","Tắt (điện/máy)","","vypnu","vypni!"],
+      ["Sinh hoạt","rozsvěcet","rozsvítit","Bật đèn","","","rozsviť!"],
+      ["Sinh hoạt","zhasínat","zhasnout","Tắt đèn","","zhasnu","zhasni!"],
+      ["Sinh hoạt","zamykat","zamknout","Khóa cửa","","zamknu","zamkni!"],
+      ["Sinh hoạt","odemykat","odemknout","Mở khóa","","odemknu","odemkni!"],
+      ["Sinh hoạt","vyhazovat","vyhodit","Vứt đi","vyhazuju","","vyhoď!"],
+
+      // === 2. ĂN UỐNG (22) ===
+      ["Ăn uống","jíst","sníst","Ăn / Ăn hết","jím","sním","jez! / sněz!"],
+      ["Ăn uống","pít","vypít","Uống / Uống hết","piju","vypiju","pij! / vypij!"],
+      ["Ăn uống","vařit","uvařit","Nấu ăn","","","uvař!"],
+      ["Ăn uống","péct","upéct","Nướng (bánh/thịt)","peču","upeču","peč! / upeč!"],
+      ["Ăn uống","smažit","usmažit","Chiên / Rán","","","usmaž!"],
+      ["Ăn uống","krájet","nakrájet","Thái / Cắt","","","nakrájej!"],
+      ["Ăn uống","míchat","zamíchat","Khuấy / Trộn","","","zamíchej!"],
+      ["Ăn uống","ochutnávat","ochutnat","Nếm thử","","","ochutnej!"],
+      ["Ăn uống","solit","osolit","Nêm muối","","","osol!"],
+      ["Ăn uống","sladit","osladit","Cho đường","","","oslaď!"],
+      ["Ăn uống","ohřívat","ohřát","Hâm nóng","","ohřeju","ohřej!"],
+      ["Ăn uống","chladit","vychladit","Làm lạnh","","","vychlaď!"],
+      ["Ăn uống","snídat","nasnídat se","Ăn sáng","","","nasnídej se!"],
+      ["Ăn uống","obědvat","naobědvat se","Ăn trưa","","","naobědvej se!"],
+      ["Ăn uống","večeřet","navečeřet se","Ăn tối","","","navečeř se!"],
+      ["Ăn uống","objednávat","objednat","Đặt món / Đặt hàng","","","objednej!"],
+      ["Ăn uống","nalévat","nalít","Rót (nước)","","naleju","nalej!"],
+      ["Ăn uống","přidávat","přidat","Thêm vào","","","přidej!"],
+      ["Ăn uống","loupat","oloupat","Gọt vỏ / Bóc vỏ","loupu","oloupu","oloupej!"],
+      ["Ăn uống","prostírat","prostřít","Dọn bàn ăn","","prostřu","prostři!"],
+      ["Ăn uống","chystat","nachystat","Chuẩn bị (đồ ăn)","","","nachystej!"],
+      ["Ăn uống","přejídat se","přejíst se","Ăn quá no","","přejím se","nepřejídej se!"],
+
+      // === 3. GIAO TIẾP (30) ===
+      ["Giao tiếp","říkat","říct","Nói","","řeknu","řekni!"],
+      ["Giao tiếp","ptát se","zeptat se","Hỏi","","","zeptej se!"],
+      ["Giao tiếp","odpovídat","odpovědět","Trả lời","","odpovím","odpověz!"],
+      ["Giao tiếp","volat","zavolat","Gọi điện","","","zavolej!"],
+      ["Giao tiếp","posílat","poslat","Gửi","","pošlu","pošli!"],
+      ["Giao tiếp","děkovat","poděkovat","Cảm ơn","děkuju","poděkuju","poděkuj!"],
+      ["Giao tiếp","omlouvat se","omluvit se","Xin lỗi","","","omluv se!"],
+      ["Giao tiếp","vysvětlovat","vysvětlit","Giải thích","vysvětluju","","vysvětli!"],
+      ["Giao tiếp","slibovat","slíbit","Hứa","slibuju","","slib!"],
+      ["Giao tiếp","poznávat","poznat","Nhận ra / Làm quen","","","poznej!"],
+      ["Giao tiếp","mluvit","promluvit","Nói chuyện","","","mluv! / promluv!"],
+      ["Giao tiếp","vyprávět","dovyprávět","Kể chuyện","","","vyprávěj!"],
+      ["Giao tiếp","zdravit","pozdravit","Chào hỏi","","","pozdrav!"],
+      ["Giao tiếp","loučit se","rozloučit se","Tạm biệt","","","rozluč se!"],
+      ["Giao tiếp","zvát","pozvat","Mời","zvu","pozvu","pozvi!"],
+      ["Giao tiếp","radit","poradit","Khuyên / Tư vấn","","","poraď!"],
+      ["Giao tiếp","prosit","poprosit","Nhờ / Xin","","","popros!"],
+      ["Giao tiếp","přát","popřát","Chúc","přeju","popřeju","popřej!"],
+      ["Giao tiếp","gratulovat","pogratulovat","Chúc mừng","gratuluju","pogratuluju","pogratuluj!"],
+      ["Giao tiếp","lhát","zalhat","Nói dối","lžu","zalžu","nelži!"],
+      ["Giao tiếp","křičet","vykřiknout","La hét","","vykřiknu","nekřič!"],
+      ["Giao tiếp","šeptat","zašeptat","Thì thầm","","","zašeptej!"],
+      ["Giao tiếp","hádát se","pohádat se","Cãi nhau","","","nehádej se!"],
+      ["Giao tiếp","usmiřovat se","usmířit se","Làm hòa","usmiřuju se","","usmiř se!"],
+      ["Giao tiếp","seznamovat se","seznámit se","Làm quen","seznamuju se","","seznam se!"],
+      ["Giao tiếp","domlouvat se","domluvit se","Thỏa thuận / Hẹn","","","domluv se!"],
+      ["Giao tiếp","oznamovat","oznámit","Thông báo","oznamuju","","oznam!"],
+      ["Giao tiếp","překládat","přeložit","Dịch thuật","","","přelož!"],
+      ["Giao tiếp","přerušovat","přerušit","Ngắt lời","přerušuju","","nepřerušuj!"],
+      ["Giao tiếp","mlčet","zmlknout","Im lặng","","zmlknu","mlč! / zmlkni!"],
+
+      // === 4. HỌC & LÀM (28) ===
+      ["Học & Làm","učit se","naučit se","Học / Học thuộc","","","uč se! / nauč se!"],
+      ["Học & Làm","chápat","pochopit","Hiểu","chápu","","pochop!"],
+      ["Học & Làm","pamatovat si","zapamatovat si","Nhớ / Ghi nhớ","pamatuju si","zapamatuju si","zapamatuj si!"],
+      ["Học & Làm","zapomínat","zapomenout","Quên","","zapomenu","nezapomeň!"],
+      ["Học & Làm","opakovat","zopakovat","Lặp lại / Ôn tập","opakuju","zopakuju","zopakuj!"],
+      ["Học & Làm","začínat","začít","Bắt đầu","","začnu","začni!"],
+      ["Học & Làm","končit","skončit","Kết thúc","","","skonči!"],
+      ["Học & Làm","pomáhat","pomoct","Giúp đỡ","","pomůžu","pomoz!"],
+      ["Học & Làm","pracovat","odpracovat","Làm việc","pracuju","odpracuju","pracuj!"],
+      ["Học & Làm","studovat","vystudovat","Học đại học","studuju","vystuduju","studuj!"],
+      ["Học & Làm","zkoušet","zkusit","Thử / Thi","","","zkus!"],
+      ["Học & Làm","cvičit","procvičit","Luyện tập","","","procvič!"],
+      ["Học & Làm","počítat","spočítat","Đếm / Tính toán","","","spočítej!"],
+      ["Học & Làm","řešit","vyřešit","Giải quyết","","","vyřeš!"],
+      ["Học & Làm","opravovat","opravit","Sửa chữa / Sửa bài","opravuju","","oprav!"],
+      ["Học & Làm","kontrolovat","zkontrolovat","Kiểm tra","kontroluju","zkontroluju","zkontroluj!"],
+      ["Học & Làm","připravovat","připravit","Chuẩn bị","připravuju","","připrav!"],
+      ["Học & Làm","plánovat","naplánovat","Lên kế hoạch","plánuju","naplánuju","naplánuj!"],
+      ["Học & Làm","organizovat","zorganizovat","Tổ chức","organizuju","zorganizuju","zorganizuj!"],
+      ["Học & Làm","podepisovat","podepsat","Ký tên","podepisuju","podepíšu","podepiš!"],
+      ["Học & Làm","vyplňovat","vyplnit","Điền (đơn/mẫu)","vyplňuju","","vyplň!"],
+      ["Học & Làm","kopírovat","zkopírovat","Sao chép","kopíruju","zkopíruju","zkopíruj!"],
+      ["Học & Làm","tisknout","vytisknout","In ấn","tisknu","vytisknu","vytiskni!"],
+      ["Học & Làm","ukládat","uložit","Lưu (file/đồ)","","","ulož!"],
+      ["Học & Làm","mazat","smazat","Xóa","mažu","smažu","smaž!"],
+      ["Học & Làm","stahovat","stáhnout","Tải xuống","stahuju","stáhnu","stáhni!"],
+      ["Học & Làm","nahrávat","nahrát","Tải lên / Ghi âm","","nahraju","nahraj!"],
+      ["Học & Làm","vydělávat","vydělat","Kiếm tiền","","","vydělej!"],
+
+      // === 5. MUA SẮM & TÀI CHÍNH (18) ===
+      ["Mua sắm","kupovat","koupit","Mua","kupuju","","kup!"],
+      ["Mua sắm","prodávat","prodat","Bán","","","prodej!"],
+      ["Mua sắm","platit","zaplatit","Trả tiền","","","plať! / zaplať!"],
+      ["Mua sắm","vybírat","vybrat","Chọn / Rút tiền","","vyberu","vyber!"],
+      ["Mua sắm","vracet","vrátit","Trả lại","","","vrať!"],
+      ["Mua sắm","šetřit","ušetřit","Tiết kiệm","","","ušetři!"],
+      ["Mua sắm","utrácet","utratit","Tiêu tiền","","","neutrať!"],
+      ["Mua sắm","půjčovat","půjčit","Cho mượn / Vay","půjčuju","","půjč!"],
+      ["Mua sắm","vyměňovat","vyměnit","Đổi (tiền/đồ)","vyměňuju","","vyměň!"],
+      ["Mua sắm","balit","zabalit","Gói hàng / Xếp đồ","","","zabal!"],
+      ["Mua sắm","rozbalovat","rozbalit","Mở hộp / Bóc quà","rozbaluju","","rozbal!"],
+      ["Mua sắm","zkoušet si","vyzkoušet si","Thử đồ (quần áo)","","","vyzkoušej si!"],
+      ["Mua sắm","vážit","zvážit","Cân nặng","","","zvaž!"],
+      ["Mua sắm","měřit","změřit","Đo đạc","","","změř!"],
+      ["Mua sắm","rezervovat","zarezervovat","Đặt chỗ trước","rezervuju","zarezervuju","zarezervuj!"],
+      ["Mua sắm","rušit","zrušit","Hủy (đơn/lịch)","","","zruš!"],
+      ["Mua sắm","doručovat","doručit","Giao hàng","doručuju","","doruč!"],
+      ["Mua sắm","vyzvedávat","vyzvednout","Lấy hàng / Đón","","vyzvednu","vyzvedni!"],
+
+      // === 6. DI CHUYỂN (26) ===
+      ["Di chuyển","chodit","jít","Đi bộ","","jdu","jdi! / pojď!"],
+      ["Di chuyển","jezdit","jet","Đi bằng xe","","jedu","jeď!"],
+      ["Di chuyển","přicházet","přijít","Đến (đi bộ)","","přijdu","přijď!"],
+      ["Di chuyển","odcházet","odejít","Rời đi (đi bộ)","","odejdu","odejdi!"],
+      ["Di chuyển","přijíždět","přijet","Đến (bằng xe)","","přijedu","přijeď!"],
+      ["Di chuyển","odjíždět","odjet","Rời đi (bằng xe)","","odjedu","odjeď!"],
+      ["Di chuyển","vcházet","vejít","Đi vào","","vejdu","vejdi!"],
+      ["Di chuyển","vycházet","vyjít","Đi ra / Leo lên","","vyjdu","vyjdi!"],
+      ["Di chuyển","přecházet","přejít","Băng qua đường","","přejdu","přejdi!"],
+      ["Di chuyển","vracet se","vrátit se","Quay về","","","vrať se!"],
+      ["Di chuyển","nastupovat","nastoupit","Lên xe","nastupuju","","nastup!"],
+      ["Di chuyển","vystupovat","vystoupit","Xuống xe","vystupuju","","vystup!"],
+      ["Di chuyển","přestupovat","přestoupit","Chuyển tuyến xe","přestupuju","","přestup!"],
+      ["Di chuyển","řídit","odřídit","Lái xe","","","řiď!"],
+      ["Di chuyển","parkovat","zaparkovat","Đỗ xe","parkuju","zaparkuju","zaparkuj!"],
+      ["Di chuyển","zastavovat","zastavit","Dừng lại","zastavuju","","zastav!"],
+      ["Di chuyển","odbočovat","odbočit","Rẽ (trái/phải)","odbočuju","","odboč!"],
+      ["Di chuyển","běhat","uběhnout","Chạy bộ","","uběhnu","běž!"],
+      ["Di chuyển","létat","letět","Bay","","letím","leť!"],
+      ["Di chuyển","plavat","přeplavat","Bơi","plavu","přeplavu","plav!"],
+      ["Di chuyển","cestovat","procestovat","Du lịch","cestuju","procestuju","cestuj!"],
+      ["Di chuyển","stěhovat se","přestěhovat se","Chuyển nhà","stěhuju se","přestěhuju se","přestěhuj se!"],
+      ["Di chuyển","stíhat","stihnout","Kịp giờ","","stihnu","stihni!"],
+      ["Di chuyển","ztrácet se","ztratit se","Bị lạc","","","neztrať se!"],
+      ["Di chuyển","doprovázet","doprovodit","Tiễn / Đi cùng","","","doprovoď!"],
+      ["Di chuyển","přinášet","přinést","Mang đến","","přinesu","přines!"],
+
+      // === 7. CẢM XÚC & TƯ DUY (24) ===
+      ["Cảm xúc & Tư duy","myslet","vymyslet","Nghĩ / Nghĩ ra","","","mysli! / vymysli!"],
+      ["Cảm xúc & Tư duy","vědět","dozvědět se","Biết / Biết tin","vím","dozvím se","věz!"],
+      ["Cảm xúc & Tư duy","vidět","uvidět","Nhìn thấy","","","viz!"],
+      ["Cảm xúc & Tư duy","dívat se","podívat se","Nhìn / Xem","","","podívej se!"],
+      ["Cảm xúc & Tư duy","slyšet","uslyšet","Nghe thấy","","","slyš!"],
+      ["Cảm xúc & Tư duy","poslouchat","poslechnout","Lắng nghe","","poslechnu","poslouchej! / poslechni!"],
+      ["Cảm xúc & Tư duy","cítit","ucítit","Cảm thấy / Ngửi thấy","","","ciť!"],
+      ["Cảm xúc & Tư duy","věřit","uvěřit","Tin tưởng","","","věř! / uvěř!"],
+      ["Cảm xúc & Tư duy","doufat","zadoufat","Hy vọng","","","doufej!"],
+      ["Cảm xúc & Tư duy","těšit se","potěšit","Mong chờ / Làm vui","","","těš se!"],
+      ["Cảm xúc & Tư duy","smát se","zasmát se","Cười","směju se","zasměju se","směj se!"],
+      ["Cảm xúc & Tư duy","plakat","rozplakat se","Khóc","pláču","rozpláču se","neplač!"],
+      ["Cảm xúc & Tư duy","zlobit se","rozzlobit se","Tức giận","","","nezlob se!"],
+      ["Cảm xúc & Tư duy","bát se","vylekat se","Sợ hãi","bojím se","","neboj se!"],
+      ["Cảm xúc & Tư duy","divit se","podivit se","Ngạc nhiên","","","nediv se!"],
+      ["Cảm xúc & Tư duy","rozhodovat se","rozhodnout se","Quyết định","rozhoduju se","rozhodnu se","rozhodni se!"],
+      ["Cảm xúc & Tư duy","vzpomenout si","vzpomenout si","Nhớ lại","","vzpomenu si","vzpomeň si!"],
+      ["Cảm xúc & Tư duy","všímat si","všimnout si","Để ý / Chú ý","","všimnu si","všimni si!"],
+      ["Cảm xúc & Tư duy","souhlasit","odsouhlasit","Đồng ý","","","souhlas!"],
+      ["Cảm xúc & Tư duy","překvapovat","překvapit","Làm bất ngờ","překvapuju","","překvap!"],
+      ["Cảm xúc & Tư duy","uklidňovat se","uklidnit se","Bình tĩnh lại","uklidňuju se","","uklidni se!"],
+      ["Cảm xúc & Tư duy","zamilovávat se","zamilovat se","Phải lòng / Yêu","","zamiluju se","zamiluj se!"],
+      ["Cảm xúc & Tư duy","milovat","zamilovat si","Yêu thương","miluju","zamiluju si","miluj!"],
+      ["Cảm xúc & Tư duy","přemýšlet","promyslet","Suy ngẫm","","","přemýšlej!"],
+
+      // === 8. ĐỘNG TÁC & KHÁC (22) ===
+      ["Động tác & Khác","brát","vzít","Lấy / Cầm","beru","vezmu","ber! / vezmi!"],
+      ["Động tác & Khác","dávat","dát","Đưa / Cho","","dám","dávej! / dej!"],
+      ["Động tác & Khác","hledat","najít","Tìm / Tìm thấy","","najdu","hledej! / najdi!"],
+      ["Động tác & Khác","otevírat","otevřít","Mở","","otevřu","otevři!"],
+      ["Động tác & Khác","zavírat","zavřít","Đóng","","zavřu","zavři!"],
+      ["Động tác & Khác","potkávat","potkat","Gặp gỡ","","","potkej!"],
+      ["Động tác & Khác","sedat si","sednout si","Ngồi xuống","","sednu si","sedni si!"],
+      ["Động tác & Khác","lehat si","lehnout si","Nằm xuống","","lehnu si","lehni si!"],
+      ["Động tác & Khác","stát","postát","Đứng","stojím","postojím","stůj!"],
+      ["Động tác & Khác","držet","udržet","Cầm / Giữ","","","drž!"],
+      ["Động tác & Khác","pouštět","pustit","Thả ra / Bật nhạc","","","pusť!"],
+      ["Động tác & Khác","chytat","chytit","Bắt lấy","","","chyť!"],
+      ["Động tác & Khác","házet","hodit","Ném","hážu","","hoď!"],
+      ["Động tác & Khác","nosit","odnést","Mang / Đem đi","","odnesu","odnes!"],
+      ["Động tác & Khác","vést","přivést","Dẫn dắt / Dẫn đến","vedu","přivedu","veď! / přiveď!"],
+      ["Động tác & Khác","tahat","vytáhnout","Kéo / Lôi ra","","vytáhnu","vytáhni!"],
+      ["Động tác & Khác","tlačit","zatlačit","Đẩy / Ấn","","","zatlač!"],
+      ["Động tác & Khác","lámat","zlomit","Làm gãy","lámu","zlomím","nezlom!"],
+      ["Động tác & Khác","rozbíjet","rozbít","Làm vỡ","","rozbiju","nerozbij!"],
+      ["Động tác & Khác","ztrácet","ztratit","Làm mất","","","neztrať!"],
+      ["Động tác & Khác","čekat","počkat","Chờ đợi","","","počkej!"],
+      ["Động tác & Khác","být","stát se","Là / Trở thành","jsem","stanu se","buď! / staň se!"]
+    ];
+
+    const BASE_CARDS = RAW_DATA.map((r, i) => ({
+      id: i + 1, topic: r[0], imp: r[1], perf: r[2], vi: r[3],
+      jaImp: r[4], jaPerf: r[5], impv: r[6]
+    }));
+
+    const CZ_CHARS = ["č", "ř", "š", "ž", "ě", "ů", "ú", "á", "í", "é", "ý", "ť", "ď", "ň"];
+    const SPEEDS = [0.8, 0.95, 1.0];
+
+    let cards = [...BASE_CARDS];
+    let mode = "flashcard";
+    let currentTopic = "Tất cả";
+    let searchQuery = "";
+    let onlyUnlearned = false;
+    let onlyIrreg = false;
+    let speedIndex = 0;
+    let currentIndex = 0;
+    let learnedIds = JSON.parse(localStorage.getItem("cz_verbs200_learned") || "[]");
+
+    function getFilteredCards() {
+      const q = searchQuery.toLowerCase().trim();
+      return cards.filter(c => {
+        const matchTopic = currentTopic === "Tất cả" || c.topic === currentTopic;
+        const matchStatus = !onlyUnlearned || !learnedIds.includes(c.id);
+        const matchIrreg = !onlyIrreg || (c.jaImp || c.jaPerf);
+        const matchSearch = !q ||
+          c.imp.toLowerCase().includes(q) ||
+          c.perf.toLowerCase().includes(q) ||
+          c.vi.toLowerCase().includes(q);
+        return matchTopic && matchStatus && matchIrreg && matchSearch;
+      });
+    }
+
+    function onSearch() {
+      searchQuery = document.getElementById("searchInput").value;
+      currentIndex = 0;
+      document.getElementById("card").classList.remove("flipped");
+      resetFeedback();
+      renderCurrent();
+    }
+
+    function renderTopics() {
+      const topics = ["Tất cả", ...new Set(BASE_CARDS.map(c => c.topic))];
+      document.getElementById("topics").innerHTML = topics.map(t => `
+        <button class="topic-btn ${t === currentTopic ? "active" : ""}" onclick="selectTopic('${t}')">${t}</button>
+      `).join("");
+    }
+
+    function renderCzKeys() {
+      document.getElementById("czKeys").innerHTML = CZ_CHARS.map(ch => `
+        <button type="button" class="cz-key" onclick="insertChar('${ch}')">${ch}</button>
+      `).join("");
+    }
+
+    function insertChar(ch) {
+      const input = document.getElementById("answerInput");
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+      input.focus();
+      input.setSelectionRange(start + ch.length, start + ch.length);
+    }
+
+    function switchMode(newMode) {
+      mode = newMode;
+      document.getElementById("tabFlashcard").classList.toggle("active", mode === "flashcard");
+      document.getElementById("tabPractice").classList.toggle("active", mode === "practice");
+      document.getElementById("flashcardView").style.display = mode === "flashcard" ? "block" : "none";
+      document.getElementById("practiceView").classList.toggle("active", mode === "practice");
+      resetFeedback();
+      renderCurrent();
+    }
+
+    function selectTopic(topic) {
+      currentTopic = topic;
+      currentIndex = 0;
+      document.getElementById("card").classList.remove("flipped");
+      resetFeedback();
+      renderTopics();
+      renderCurrent();
+    }
+
+    function toggleUnlearned() {
+      onlyUnlearned = !onlyUnlearned;
+      currentIndex = 0;
+      document.getElementById("filterUnlearnedBtn").classList.toggle("active", onlyUnlearned);
+      document.getElementById("card").classList.remove("flipped");
+      resetFeedback();
+      renderCurrent();
+    }
+
+    function toggleIrreg() {
+      onlyIrreg = !onlyIrreg;
+      currentIndex = 0;
+      document.getElementById("filterIrregBtn").classList.toggle("active", onlyIrreg);
+      document.getElementById("card").classList.remove("flipped");
+      resetFeedback();
+      renderCurrent();
+    }
+
+    function shuffleCards() {
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      currentIndex = 0;
+      document.getElementById("card").classList.remove("flipped");
+      resetFeedback();
+      renderCurrent();
+    }
+
+    function toggleSpeed() {
+      speedIndex = (speedIndex + 1) % SPEEDS.length;
+      const r = SPEEDS[speedIndex];
+      document.getElementById("speedBtn").textContent = r < 0.9 ? `🐢 ${r}x` : `🔊 ${r}x`;
+    }
+
+    function resetFeedback() {
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback";
+      fb.textContent = "";
+      document.getElementById("answerInput").value = "";
+    }
+
+    function renderCurrent() {
+      const list = getFilteredCards();
+      document.getElementById("learnedCount").textContent = `Đã thuộc: ${learnedIds.length} / ${BASE_CARDS.length}`;
+
+      if (!list.length) {
+        document.getElementById("counter").textContent = "0 / 0";
+        document.getElementById("impWord").textContent = "Không có thẻ";
+        document.getElementById("perfWord").textContent = "Thử tắt bộ lọc nhé";
+        document.getElementById("viWord").textContent = "...";
+        document.getElementById("infoList").innerHTML = "";
+        return;
+      }
+
+      if (currentIndex >= list.length) currentIndex = 0;
+      const item = list[currentIndex];
+
+      document.getElementById("counter").textContent = `Thẻ ${currentIndex + 1} / ${list.length}`;
+      document.getElementById("cardTopic").textContent = item.topic;
+      document.getElementById("impWord").textContent = item.imp;
+      document.getElementById("perfWord").textContent = item.perf;
+      document.getElementById("viWord").textContent = item.vi;
+
+      let rows = "";
+      if (item.jaImp || item.jaPerf) {
+        if (item.jaImp) {
+          rows += `<div class="info-item"><div><span class="tag imp">já (CHT)</span><strong>já ${item.jaImp}</strong></div><button class="mini-speak" onclick="event.stopPropagation(); speakCzech('já ${item.jaImp}')">🔊</button></div>`;
+        }
+        if (item.jaPerf) {
+          rows += `<div class="info-item"><div><span class="tag perf">já (HT)</span><strong>já ${item.jaPerf}</strong></div><button class="mini-speak" onclick="event.stopPropagation(); speakCzech('já ${item.jaPerf}')">🔊</button></div>`;
+        }
+      } else {
+        rows += `<div class="info-item"><div><span class="tag imp">Ngôi já</span>Chia theo quy tắc chuẩn</div></div>`;
+      }
+
+      if (item.impv) {
+        rows += `<div class="info-item cmd"><div><span class="tag cmd">Mệnh lệnh</span><strong>${item.impv}</strong></div><button class="mini-speak" onclick="event.stopPropagation(); speakCzech('${item.impv.replace(/'/g, "")}')">🔊</button></div>`;
+      }
+      document.getElementById("infoList").innerHTML = rows;
+
+      const isLearned = learnedIds.includes(item.id);
+      const btn = document.getElementById("learnedBtn");
+      btn.textContent = isLearned ? "★ Đã thuộc" : "✓ Đánh dấu thuộc";
+      btn.classList.toggle("learned", isLearned);
+
+      document.getElementById("practiceTopic").textContent = item.topic;
+      document.getElementById("practiceMeaning").textContent = `Nghĩa: ${item.vi}`;
+      document.getElementById("practiceImp").textContent = `Chưa hoàn thành: ${item.imp}`;
+    }
+
+    function flipCard() { document.getElementById("card").classList.toggle("flipped"); }
+
+    function nextCard() {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      currentIndex = (currentIndex + 1) % list.length;
+      document.getElementById("card").classList.remove("flipped");
+      resetFeedback();
+      renderCurrent();
+    }
+
+    function prevCard() {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      currentIndex = (currentIndex - 1 + list.length) % list.length;
+      document.getElementById("card").classList.remove("flipped");
+      resetFeedback();
+      renderCurrent();
+    }
+
+    function toggleLearned() {
+      const item = getFilteredCards()[currentIndex];
+      if (!item) return;
+      if (learnedIds.includes(item.id)) {
+        learnedIds = learnedIds.filter(id => id !== item.id);
+      } else {
+        learnedIds.push(item.id);
+      }
+      localStorage.setItem("cz_verbs200_learned", JSON.stringify(learnedIds));
+      renderCurrent();
+    }
+
+    function checkAnswer() {
+      const item = getFilteredCards()[currentIndex];
+      if (!item) return;
+      const userAns = document.getElementById("answerInput").value.toLowerCase().replace(/\s+/g, " ").trim();
+      const targetAns = item.perf.toLowerCase().trim();
+      const fb = document.getElementById("feedbackBox");
+
+      if (!userAns) {
+        fb.className = "feedback no";
+        fb.textContent = "Gõ dạng hoàn thành rồi bấm Kiểm tra nhé.";
+        return;
+      }
+      if (userAns === targetAns) {
+        fb.className = "feedback ok";
+        fb.innerHTML = `✅ Chuẩn luôn! <strong>${item.imp} → ${item.perf}</strong>${item.jaPerf ? ` (já ${item.jaPerf})` : ""}`;
+        speakCzech(item.perf);
+      } else {
+        fb.className = "feedback no";
+        fb.innerHTML = `Chưa khớp. Đáp án chuẩn: <strong>${item.perf}</strong>${item.jaPerf ? ` (já ${item.jaPerf})` : ""}`;
+      }
+    }
+
+    function speakCzech(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const csVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("cs"));
+      if (csVoice) utter.voice = csVoice;
+      utter.lang = "cs-CZ";
+      utter.rate = SPEEDS[speedIndex];
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakField(field) {
+      const item = getFilteredCards()[currentIndex];
+      if (item && item[field]) speakCzech(item[field]);
+    }
+
+    renderTopics();
+    renderCzKeys();
+    renderCurrent();
+  </script>
+</body>
+</html>
